@@ -25,13 +25,16 @@
     <span style="color: #666; font-size: small;"> (<%= tweet.created_at.strftime("%m/%d %H:%M") %>)</span>
     
     <%# ログイン中の場合のみ いいね/いいね削除リンクを表示 (演習要件) %>
-    <% if @current_user %>
-      <%# 演習3のいいね機能は次のステップで実装します。ここは仮のプレースホルダーです。 %>
-      [<a href="#">いいね 0</a>] 
-      <%# 削除機能 %>
-      <% if tweet.user == @current_user %>
+    <% if @current_user.like_tweets.exists?(tweet.id) %>
+        <%# いいね削除 (DELETE) のリンク %>
+        [<%= link_to 'いいね削除', like_path(tweet.id), data: { turbo_method: :delete } %>]
+    <% else %>
+        <%# いいね作成 (POST) のリンク - ここが特に重要 %>
+        [<%= link_to 'いいね', likes_path(tweet_id: tweet.id), data: { turbo_method: :post } %>] 
+    <% end %>
+    
+    <% if tweet.user == @current_user %>
         [<%= link_to '削除', tweet_path(tweet), data: { turbo_method: :delete, turbo_confirm: '本当に削除しますか?' } %>]
-      <% end %>
     <% end %>
   </div>
 <% end %>

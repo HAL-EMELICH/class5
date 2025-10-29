@@ -22,6 +22,21 @@ class TweetsController < ApplicationController
       redirect_to login_path, alert: "ログインしてください"
     end
   end
+  
+  def destroy
+    tweet = Tweet.find(params[:id])
+    
+    if tweet.user_id == session[:user_id]
+      tweet.destroy
+      # 成功メッセージを追加
+      redirect_to root_path, notice: "ツイートを削除しました"
+    else
+      # 失敗メッセージを追加
+      redirect_to root_path, alert: "他のユーザーのツイートは削除できません"
+    end
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: "指定されたツイートは見つかりません"
+  end
 
   private
   

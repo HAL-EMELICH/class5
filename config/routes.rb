@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
+  get "likes/create"
+  get "likes/destroy"
   
   resources :tweets, only: [:create, :show, :destroy]
+  resources :likes, only: [:create, :destroy]
+  
   get "tweets/create"
   get "users/new"
   get "users/create"
