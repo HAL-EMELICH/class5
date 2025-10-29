@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  
+  resources :tweets, only: [:create, :show, :destroy]
+  get "tweets/create"
   get "users/new"
   get "users/create"
   get "top/main"
@@ -13,8 +16,6 @@ Rails.application.routes.draw do
   get 'login', to: 'sessions#new'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'
-  root 'sessions#new'
-  #root 'top#main'
   
   # ユーザー登録画面の表示 (GET /signup)
   get 'signup', to: 'users#new'
@@ -26,6 +27,10 @@ Rails.application.routes.draw do
   get 'login', to: 'sessions#new'
   post 'login', to: 'sessions#create'
   delete 'logout', to: 'sessions#destroy'
+  
+  post 'tweets', to: 'tweets#create'
+
+  root 'top#main'
   
   # トップページ (トップページは 'root 'sessions#new' で維持している前提)
 end
