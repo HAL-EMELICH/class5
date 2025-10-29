@@ -23,6 +23,21 @@
   </head>
 
   <body>
-    <%= yield %>
+  <%# ユーザーがセッションに存在するかどうかを確認 %>
+  <% if session[:user_id] %>
+    <p style="text-align: right;">
+      <%= link_to "ログアウト", logout_path, data: { turbo_method: :delete } %>
+    </p>
+  <% end %>
+
+  <%# フラッシュメッセージの表示 %>
+  <% if notice %>
+    <p style="color: green;"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p style="color: red;"><%= alert %></p>
+  <% end %>
+  
+  <%= yield %>
   </body>
 </html>

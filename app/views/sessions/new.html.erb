@@ -1,0 +1,21 @@
+<h1>ログイン</h1>
+
+<%# form_with(url:, method: ) でルーティングの POST /login に送信 %>
+<%= form_with(url: login_path, local: true) do |form| %>
+  <p>
+    <%= form.label :uid, "ユーザーID" %>
+    <%= form.text_field :uid %>
+  </p>
+  <p>
+    <%= form.label :pass, "パスワード" %>
+    <%= form.password_field :pass %>
+  </p>
+  <p>
+    <%= form.submit "ログイン" %>
+  </p>
+<% end %>
+
+<p>
+  <a href="<%= signup_path %>">新規ユーザー登録はこちら</a> 
+  <%# ↑ ここは後でユーザー登録機能のルーティングに置き換えます %>
+</p>

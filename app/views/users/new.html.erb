@@ -1,0 +1,35 @@
+<h1>新規ユーザー登録</h1>
+
+<%# ユーザーオブジェクトを生成してフォームヘルパーに渡す %>
+<%= form_with(model: @user, url: users_path) do |form| %>
+  
+  <%# エラーメッセージの表示 %>
+  <% if @user.errors.any? %>
+    <div id="error_explanation" style="color: red;">
+      <h2><%= @user.errors.count %>件のエラーが発生しました。</h2>
+      <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <p>
+    <%= form.label :uid, "ユーザーID" %>
+    <%= form.text_field :uid %>
+  </p>
+  <p>
+    <%= form.label :password, "パスワード" %>
+    <%= form.password_field :password %>
+  </p>
+  <p>
+    <%= form.label :password_confirmation, "パスワード(確認)" %>
+    <%= form.password_field :password_confirmation %>
+  </p>
+  <p>
+    <%= form.submit "登録する" %>
+  </p>
+<% end %>
+
+<%= link_to "ログイン画面に戻る", login_path %>
